@@ -273,15 +273,6 @@
     border-color:#d32f2f !important;background:#fff5f5;
     box-shadow:0 0 0 3px rgba(211,47,47,.20);outline:none;
   }
-  .finish-btn{
-    width:100%;min-height:58px;margin-top:20px;border:none;border-radius:16px;text-decoration:none;
-    background:linear-gradient(92deg,var(--pink),var(--pink-dark));color:#fff;
-    font-family:"Playfair Display",Georgia,serif;font-size:20px;font-weight:800;
-    box-shadow:0 10px 24px rgba(233,30,127,.35);
-    display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;
-  }
-  .finish-btn:active{transform:scale(.99)}
-  .finish-btn svg{width:24px;height:24px;flex:0 0 auto}
 
   /* Pix com reserva de 10 minutos (demonstração) */
   .pix-box{
@@ -351,28 +342,6 @@
     .pix-demo-note{text-align:center}
   }
 
-  /* Mensagem gerada */
-  .result{margin-top:20px;border:2px solid var(--gold-light);background:#fffdf4;border-radius:18px;padding:18px}
-  .result h3{font-family:"Playfair Display",Georgia,serif;margin:0 0 6px;font-size:21px;color:#8a6508}
-  .result p{margin:0 0 12px;color:var(--muted);font-weight:700;font-size:14.5px;line-height:1.55}
-  .result textarea{
-    width:100%;min-height:230px;border:1.5px solid var(--gold-light);border-radius:14px;
-    padding:14px;background:#fff;font-size:14.5px;line-height:1.6;color:var(--ink);resize:vertical;
-  }
-  .copy-btn{
-    width:100%;min-height:54px;margin-top:12px;border:none;border-radius:14px;
-    background:linear-gradient(92deg,#d4a017,var(--gold));color:#fff;font-weight:900;font-size:17px;
-    box-shadow:0 8px 20px rgba(201,151,28,.35);
-  }
-  .copy-btn.copied{background:linear-gradient(92deg,#2e9e5b,#1f7a44)}
-  .wa-send-btn{
-    display:flex;align-items:center;justify-content:center;gap:10px;
-    width:100%;min-height:56px;margin-top:12px;border-radius:14px;
-    background:linear-gradient(92deg,#25d366,#128c4a);color:#fff;text-decoration:none;
-    font-weight:900;font-size:17px;box-shadow:0 8px 20px rgba(18,140,74,.32);padding:14px;
-  }
-  .wa-send-btn:active{transform:scale(.99)}
-  .wa-send-btn svg{width:24px;height:24px;flex:0 0 auto}
   .wa-warning{
     margin-top:14px;background:var(--pink-soft);border-radius:14px;padding:13px 15px;
     font-weight:800;font-size:14.5px;color:var(--pink-dark);line-height:1.55;
@@ -576,11 +545,7 @@
     color:var(--pink-dark);line-height:1.55;
   }
   .total-row strong{font-size:32px}
-  .finish-btn{min-height:62px;border-radius:18px;font-size:21px;margin-top:24px;transition:transform .15s,box-shadow .15s}
-  @media(hover:hover){.finish-btn:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(233,30,127,.42)}}
-  .copy-btn{min-height:56px;border-radius:16px}
   .wa-warning{border-radius:16px}
-  .result{border-radius:20px}
 
   /* Barra inferior e rodapé */
   .bottom-bar{padding-top:12px}
@@ -719,8 +684,8 @@
   .photo-upload input{position:absolute;opacity:0;width:1px;height:1px}
   .photo-preview{width:120px;height:150px;object-fit:cover;border-radius:16px;border:3px solid #fff;box-shadow:0 10px 24px rgba(194,24,91,.18);margin:0 auto 12px;display:block}
   @media (prefers-reduced-motion:reduce){
-    .card,.insta-btn,.finish-btn,.cat-btn,.seg button,.card-photo{transition:none}
-    .card:hover,.insta-btn:hover,.finish-btn:hover,.card:hover .card-photo{transform:none}
+    .card,.insta-btn,.cat-btn,.seg button,.card-photo{transition:none}
+    .card:hover,.insta-btn:hover,.card:hover .card-photo{transform:none}
     .bottom-bar.pulse .bottom-bag{animation:none}
   }
   /* Revisão antes de mostrar: categoria ativa sempre com texto branco
@@ -730,16 +695,16 @@
   .cat-btn.active,.cat-btn.active:hover,.cat-btn.active:focus,
   .cat-btn.active:focus-visible,.cat-btn.active:active{color:#fff}
   .cat-btn.active:focus-visible{outline-color:var(--pink-dark)}
-  section[id],.checkout-step,.pix-box,.pix-order-status,.result,
+  section[id],.checkout-step,.pix-box,.pix-order-status,
   #finalizar input,#finalizar textarea,#finalizar select,
-  #finalizar .seg button,.cart-size,.finish-btn,.copy-btn{
+  #finalizar .seg button,.cart-size{
     scroll-margin-top:128px;
     scroll-margin-bottom:calc(124px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
   }
   @media(min-width:720px){
-    section[id],.checkout-step,.pix-box,.pix-order-status,.result,
+    section[id],.checkout-step,.pix-box,.pix-order-status,
     #finalizar input,#finalizar textarea,#finalizar select,
-    #finalizar .seg button,.cart-size,.finish-btn,.copy-btn{
+    #finalizar .seg button,.cart-size{
       scroll-margin-top:92px;
     }
   }
@@ -845,6 +810,14 @@
   @media (prefers-reduced-motion:reduce){
     .lb-img{transition:none}
   }
+  /* Barra inferior: rosa enquanto falta algo; verde, como link direto
+     do WhatsApp, quando sacola + formulário estão completos. */
+  .bottom-btn{text-decoration:none;justify-content:center;text-align:center}
+  .bottom-btn.ready{
+    background:linear-gradient(92deg,#25d366,#128c4a);
+    box-shadow:0 8px 20px rgba(18,140,74,.35);
+  }
+  .bottom-btn.is-disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -1058,23 +1031,7 @@
         </label>
       </div>
 
-      <a class="finish-btn" id="finish-btn" href="https://wa.me/5511959987044" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>
-        Finalizar e enviar pelo WhatsApp
-      </a>
-      <button type="button" class="copy-btn" id="copy-reserve-btn">Copiar mensagem do pedido</button>
-      <div class="wa-warning"><strong>Apresentação:</strong> nesta versão, os pedidos de teste vão para o WhatsApp do Vicemar. Na loja oficial, o destino será o WhatsApp da By Dudinha Store. Se o WhatsApp não abrir, copie a mensagem acima e cole na conversa.</div>
-
-      <div class="result hidden" id="result">
-        <h3>Seu pedido está prontinho! ♡</h3>
-        <p>O WhatsApp deve abrir com a mensagem já preenchida — é só apertar enviar por lá. Se não abrir, toque no botão verde abaixo ou copie a mensagem.</p>
-        <textarea id="result-text" readonly></textarea>
-        <a class="wa-send-btn" id="wa-send-btn" href="#" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>
-          Abrir no WhatsApp e enviar
-        </a>
-        <button type="button" class="copy-btn" id="copy-btn">Copiar mensagem</button>
-      </div>
+      <div class="wa-warning"><strong>Apresentação:</strong> nesta versão, os pedidos de teste vão para o WhatsApp do Vicemar. Na loja oficial, o destino será o WhatsApp da By Dudinha Store. Para enviar, toque em <strong>Finalizar pedido</strong> na barra de baixo.</div>
     </div>
   </section>
 </main>
@@ -1156,10 +1113,10 @@
       <div class="bottom-count" id="bottom-count">Sacola vazia</div>
       <div class="bottom-total" id="bottom-total">R$ 0,00</div>
     </div>
-    <button type="button" class="bottom-btn" id="bottom-btn" disabled>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg>
+    <a class="bottom-btn is-disabled" id="bottom-btn" href="#" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg>
       Finalizar pedido
-    </button>
+    </a>
   </div>
 </div>
 
@@ -2044,15 +2001,36 @@
       totals.count === 0 ? "Sacola vazia" :
       totals.count === 1 ? "1 item na sacola" :
       totals.count + " itens na sacola";
-    document.getElementById("bottom-btn").disabled = totals.count === 0;
     var bagCount = document.getElementById("bag-count");
     if(bagCount) bagCount.textContent = totals.count;
     syncAllCardQtys();
     if(typeof updateFinishLink === "function") updateFinishLink();
   }
 
-  document.getElementById("bottom-btn").addEventListener("click", function(){
-    document.getElementById("finalizar").scrollIntoView({behavior:"smooth"});
+  /* Botão da barra inferior: com sacola + formulário completos ele é um
+     link direto wa.me (verde, texto sempre "Finalizar pedido") e o
+     clique segue sem preventDefault.
+     Faltando algo, fica rosa e o clique avisa, destaca em vermelho e
+     rola até o primeiro campo que falta. Sacola vazia: desabilitado. */
+  document.getElementById("bottom-btn").addEventListener("click", function(e){
+    var state = updateFinishLink();
+    if(!cart.length){
+      e.preventDefault();
+      return;
+    }
+    if(state && state.missing.length){
+      e.preventDefault();
+      showMissing(state.missing);
+      return;
+    }
+    if(state && state.values.pagamento === "Pix" && pixExpired){
+      e.preventDefault();
+      showPixExpired();
+      return;
+    }
+    clearInvalid();
+    errorBox.classList.remove("show");
+    toast("Abrindo o WhatsApp com seu pedido prontinho ♡", 4000);
   });
 
   /* Segmentados (entrega / pagamento) */
@@ -2093,11 +2071,12 @@
     });
   });
 
-  /* Finalizar: o botão final é um LINK direto (âncora) para o WhatsApp,
-     com o href atualizado a cada mudança da sacola/formulário.
-     Nada de depender de window.open, que o painel embutido pode bloquear.
-     Qualquer clique produz reação visível: ou abre o WhatsApp, ou mostra
-     aviso claro, destaca em vermelho e rola até o campo que falta.
+  /* Finalizar: o único botão é o "Finalizar pedido" da barra inferior,
+     um LINK direto (âncora) para o WhatsApp, com o href atualizado a
+     cada mudança da sacola/formulário. Nada de depender de
+     window.open, que o painel embutido pode bloquear. Qualquer clique
+     produz reação visível: ou abre o WhatsApp, ou mostra aviso claro,
+     destaca em vermelho e rola até o campo que falta.
      Destino atual é o WhatsApp de teste do Vicemar; trocar pelo da loja na versão oficial. */
   var WHATSAPP_DESTINO = "5511959987044";
   /* Acréscimo da maquininha no crédito. 5% é só TAXA DE DEMONSTRAÇÃO,
@@ -2105,8 +2084,7 @@
      o percentual na Área da lojista. Débito: sem acréscimo. */
   var creditFeePercent = 5;
   var errorBox = document.getElementById("form-error");
-  var finishBtn = document.getElementById("finish-btn");
-  var lastCopiedMessage = null;
+  var bottomBtn = document.getElementById("bottom-btn");
 
   /* Pix com reserva de 10 minutos.
      DEMONSTRAÇÃO: ainda não temos a chave Pix da lojista, então o QR e o
@@ -2493,14 +2471,6 @@
     return lines.join("\n").replace(/\n{3,}/g, "\n\n");
   }
 
-  function resetCopyButtons(){
-    ["copy-btn","copy-reserve-btn"].forEach(function(id){
-      var b = document.getElementById(id);
-      if(!b) return;
-      b.textContent = id === "copy-btn" ? "Copiar mensagem" : "Copiar mensagem do pedido";
-      b.classList.remove("copied");
-    });
-  }
 
   function missingMessage(missing){
     if(missing.length === 1 && missing[0].isCart && !cart.length){
@@ -2520,10 +2490,9 @@
     });
   }
 
-  /* Mantém o href do link final (e do botão verde de reserva) sempre
+  /* Mantém o href do botão "Finalizar pedido" da barra inferior sempre
      com a mensagem atual da sacola + formulário. */
   function updateFinishLink(){
-    if(!finishBtn) return null;
     var v = fieldValues();
     updatePixVisibility();
     renderPaymentUI();
@@ -2535,16 +2504,25 @@
     }
     var message = buildMessage(v);
     var waUrl = "https://wa.me/" + WHATSAPP_DESTINO + "?text=" + encodeURIComponent(message);
-    finishBtn.href = waUrl;
-    var waBtn = document.getElementById("wa-send-btn");
-    if(waBtn) waBtn.href = waUrl;
-    var ta = document.getElementById("result-text");
-    if(ta) ta.value = message;
-    if(lastCopiedMessage !== null && lastCopiedMessage !== message){
-      lastCopiedMessage = null;
-      resetCopyButtons();
-    }
     var missing = missingFields(v);
+    /* Barra inferior acompanha em tempo real, sempre com o texto
+       "Finalizar pedido": verde + link direto do WhatsApp só com
+       sacola e formulário completos; rosa faltando algo;
+       desabilitada com a sacola vazia. Pix expirado também segura
+       o envio. */
+    if(bottomBtn){
+      var bottomReady = cart.length > 0 && !missing.length &&
+        !(v.pagamento === "Pix" && pixExpired);
+      bottomBtn.classList.toggle("ready", bottomReady);
+      bottomBtn.classList.toggle("is-disabled", cart.length === 0);
+      bottomBtn.setAttribute("aria-disabled", cart.length === 0 ? "true" : "false");
+      if(cart.length === 0){
+        bottomBtn.setAttribute("tabindex", "-1");
+      } else {
+        bottomBtn.removeAttribute("tabindex");
+      }
+      bottomBtn.href = bottomReady ? waUrl : "#";
+    }
     var progressStates = [
       !!(v.nome && v.whats.replace(/\D/g,"").length >= 10),
       v.entrega === "Retirada" || !!v.endereco,
@@ -2595,84 +2573,6 @@
       }, 350);
     }
   }
-
-  function showResult(){
-    document.getElementById("result").classList.remove("hidden");
-  }
-
-  finishBtn.addEventListener("click", function(e){
-    var state = updateFinishLink();
-    if(state.missing.length){
-      e.preventDefault();
-      showMissing(state.missing);
-      return;
-    }
-    if(state.values.pagamento === "Pix" && pixExpired){
-      e.preventDefault();
-      showPixExpired();
-      return;
-    }
-    /* Válido: NÃO preventDefault e NÃO window.open — o clique segue
-       pelo link direto (target _blank) e abre o WhatsApp.
-       Deixamos o resultado visível como reserva (botão verde + copiar). */
-    clearInvalid();
-    errorBox.classList.remove("show");
-    showResult();
-    toast("Abrindo o WhatsApp com seu pedido prontinho ♡", 4000);
-  });
-
-  function copyOrderMessage(){
-    var state = updateFinishLink();
-    if(state.missing.length){
-      showMissing(state.missing);
-      return;
-    }
-    if(state.values.pagamento === "Pix" && pixExpired){
-      showPixExpired();
-      return;
-    }
-    clearInvalid();
-    errorBox.classList.remove("show");
-    showResult();
-    var message = state.message;
-    function done(){
-      lastCopiedMessage = message;
-      ["copy-btn","copy-reserve-btn"].forEach(function(id){
-        var b = document.getElementById(id);
-        if(!b) return;
-        b.textContent = "Mensagem copiada ✓";
-        b.classList.add("copied");
-      });
-      toast("Mensagem copiada! É só colar no WhatsApp e enviar ♡", 5000);
-    }
-    function fallback(){
-      var ta = document.getElementById("result-text");
-      ta.focus();
-      ta.select();
-      try{ document.execCommand("copy"); }catch(err){}
-      done();
-    }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(message).then(done, fallback);
-    } else {
-      fallback();
-    }
-  }
-  document.getElementById("copy-btn").addEventListener("click", copyOrderMessage);
-  document.getElementById("copy-reserve-btn").addEventListener("click", copyOrderMessage);
-
-  document.getElementById("wa-send-btn").addEventListener("click", function(e){
-    var state = updateFinishLink();
-    if(state.missing.length){
-      e.preventDefault();
-      showMissing(state.missing);
-      return;
-    }
-    if(state.values.pagamento === "Pix" && pixExpired){
-      e.preventDefault();
-      showPixExpired();
-    }
-  });
 
   /* Copiar código Pix: na demonstração copia só o aviso (nada pagável). */
   document.getElementById("pix-copy-btn").addEventListener("click", function(){
