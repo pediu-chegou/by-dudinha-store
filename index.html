@@ -1628,6 +1628,21 @@
         x.setAttribute("aria-pressed", x.textContent===cat ? "true" : "false");
       });
       renderGrid();
+      /* Direciona direto para a vitrine da categoria escolhida, sem a
+         cliente precisar rolar passando pelo "Como funciona". O destino
+         desconta a altura real da barra fixa de categorias (que muda
+         conforme os botões quebram de linha no celular), para o título
+         e os primeiros produtos pararem visíveis logo abaixo dela. */
+      var catalogTitle = document.getElementById("catalog-title");
+      var catsBar = document.querySelector(".cats");
+      if(catalogTitle){
+        var offset = (catsBar ? catsBar.offsetHeight : 0) + 12;
+        var targetY = catalogTitle.getBoundingClientRect().top +
+          (window.pageYOffset || document.documentElement.scrollTop || 0) - offset;
+        var reduceMotion = window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({top: Math.max(0, targetY), behavior: reduceMotion ? "auto" : "smooth"});
+      }
     });
     catsEl.appendChild(b);
   });
