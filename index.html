@@ -2618,18 +2618,71 @@
   /* Digitar atualiza o link na hora e limpa o destaque vermelho do campo. */
   ["f-nome","f-whats","f-rua","f-numero","f-complemento","f-bairro","f-cidade","f-referencia","f-obs","f-troco"].forEach(function(id){
     var el = document.getElementById(id);
-    el.addEventListener("input", function(){
+    /* Valor/cursor anteriores do WhatsApp, para reconhecer quando a
+       pessoa apaga só um separador da máscara (-, parênteses, espaço). */
+    var prevWhatsValue = el.value;
+    var prevWhatsCaret = el.value.length;
+    el.addEventListener("input", function(e){
       if(id === "f-whats"){
-        var digits = el.value.replace(/\D/g,"").slice(0,11);
-        if(digits.length > 6){
-          el.value = "(" + digits.slice(0,2) + ") " + digits.slice(2,7) + "-" + digits.slice(7);
-        } else if(digits.length > 2){
-          el.value = "(" + digits.slice(0,2) + ") " + digits.slice(2);
-        } else if(digits.length > 0){
-          el.value = "(" + digits;
-        } else {
-          el.value = "";
+        /* Máscara (11) 95998-7044 que NÃO trava ao apagar:
+           - separador só aparece quando há dígito depois dele
+             (nada de hífen sobrando no fim para ser recriado);
+           - apagar por cima de -, ) ou espaço apaga o dígito vizinho,
+             em vez de a máscara recriar o separador e travar;
+           - o cursor volta para depois da mesma quantidade de dígitos,
+             então digitar/apagar no meio também funciona;
+           - colar com ou sem formatação (inclusive com +55) funciona. */
+        var raw = el.value;
+        var caret = (typeof el.selectionStart === "number") ? el.selectionStart : raw.length;
+        var digitsBeforeCaret = raw.slice(0, caret).replace(/\D/g, "").length;
+        var digits = raw.replace(/\D/g, "");
+        var prevDigits = prevWhatsValue.replace(/\D/g, "");
+        var inputType = (e && e.inputType) || "";
+        var deletingBackward = inputType === "deleteContentBackward" || inputType === "deleteByCut" ||
+          (!inputType && raw.length < prevWhatsValue.length && caret < prevWhatsCaret);
+        var deletingForward = inputType === "deleteContentForward" ||
+          (!inputType && raw.length < prevWhatsValue.length && caret === prevWhatsCaret);
+        var caretAfterOpenParen = false;
+        if(digits.length === prevDigits.length && digits.length > 0 &&
+           raw.length < prevWhatsValue.length && (deletingBackward || deletingForward)){
+          /* Só o separador sumiu: apaga o dígito ao lado dele. */
+          if(deletingBackward){
+            /* Inclusive logo depois do "(" inicial: apaga o 1º dígito e
+               deixa o cursor depois do "(" para continuar apagando. */
+            var removeAt = digitsBeforeCaret > 0 ? digitsBeforeCaret - 1 : 0;
+            digits = digits.slice(0, removeAt) + digits.slice(removeAt + 1);
+            if(digitsBeforeCaret > 0) digitsBeforeCaret--;
+            else caretAfterOpenParen = true;
+          } else if(deletingForward && digitsBeforeCaret < digits.length){
+            digits = digits.slice(0, digitsBeforeCaret) + digits.slice(digitsBeforeCaret + 1);
+          }
         }
+        if(digits.length > 11 && digits.indexOf("55") === 0){
+          digits = digits.slice(2);
+          digitsBeforeCaret = Math.max(0, digitsBeforeCaret - 2);
+        }
+        digits = digits.slice(0, 11);
+        if(digitsBeforeCaret > digits.length) digitsBeforeCaret = digits.length;
+        var formatted;
+        if(digits.length > 7){
+          formatted = "(" + digits.slice(0,2) + ") " + digits.slice(2,7) + "-" + digits.slice(7);
+        } else if(digits.length > 2){
+          formatted = "(" + digits.slice(0,2) + ") " + digits.slice(2);
+        } else if(digits.length > 0){
+          formatted = "(" + digits;
+        } else {
+          formatted = "";
+        }
+        if(formatted !== raw) el.value = formatted;
+        var pos = 0, seen = 0;
+        while(pos < formatted.length && seen < digitsBeforeCaret){
+          if(/\d/.test(formatted.charAt(pos))) seen++;
+          pos++;
+        }
+        if(caretAfterOpenParen && formatted.length > 0) pos = 1;
+        try{ el.setSelectionRange(pos, pos); }catch(err){}
+        prevWhatsValue = formatted;
+        prevWhatsCaret = pos;
       }
       el.classList.remove("invalid");
       el.removeAttribute("aria-invalid");
